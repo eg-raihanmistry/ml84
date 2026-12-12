@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Price Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .main-container {
+            max-width: 1050px;
+            margin: 50px auto;
+        }
+
+        .prediction-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 35px;
+        }
+
+        .header-section h2 {
+            font-weight: 700;
+        }
+
+        .form-section {
+            padding: 35px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid #dbe2ea;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 22px;
+        }
+
+        .btn-predict {
+            background: #2563eb;
+            color: white;
+            padding: 13px 35px;
+            border-radius: 9px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .btn-predict:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .result-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        .result-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container main-container">
+
+        <div class="prediction-card">
+
+            <!-- Header -->
+            <div class="header-section">
+                <h2>Trip Price Prediction</h2>
+                <p class="mb-0 mt-2">
+                    Enter your trip details to estimate the total trip fare.
+                </p>
+            </div>
+
+            <!-- Form -->
+            <div class="form-section">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Trip Information -->
+                    <h5 class="section-title">01. Trip Information</h5>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Trip Distance (KM)</label>
+                            <input type="number" step="0.01" min="0"
+                                name="Trip_Distance_km" class="form-control"
+                                placeholder="Enter distance in KM" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Trip Duration (Minutes)</label>
+                            <input type="number" step="0.01" min="0"
+                                name="Trip_Duration_Minutes" class="form-control"
+                                placeholder="Enter trip duration" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Time of Day</label>
+                            <select name="Time_of_Day" class="form-select" required>
+                                <option value="">Select time</option>
+                                <option value="0">Morning</option>
+                                <option value="1">Afternoon</option>
+                                <option value="2">Evening</option>
+                                <option value="3">Night</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Day of Week</label>
+                            <select name="Day_of_Week" class="form-select" required>
+                                <option value="">Select day</option>
+                                <option value="1">Weekday</option>
+                                <option value="0">Weekend</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Passenger Count</label>
+                            <input type="number" min="1"
+                                name="Passenger_Count" class="form-control"
+                                placeholder="Number of passengers" required>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Conditions -->
+                    <h5 class="section-title">02. Trip Conditions</h5>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Traffic Conditions</label>
+                            <select name="Traffic_Conditions" class="form-select" required>
+                                <option value="">Select traffic condition</option>
+                                <option value="0">Low</option>
+                                <option value="1">High</option>
+                                <option value="2">Medium</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Weather</label>
+                            <select name="Weather" class="form-select" required>
+                                <option value="">Select weather</option>
+                                <option value="0">Clear</option>
+                                <option value="1">Rain</option>
+                                <option value="2">Snow</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Fare Information -->
+                    <h5 class="section-title">03. Fare Information</h5>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-4">
+                            <label class="form-label">Base Fare (₹)</label>
+                            <input type="number" step="0.01" min="0"
+                                name="Base_Fare" class="form-control"
+                                placeholder="Enter base fare" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Per KM Rate (₹)</label>
+                            <input type="number" step="0.01" min="0"
+                                name="Per_Km_Rate" class="form-control"
+                                placeholder="Rate per KM" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Per Minute Rate (₹)</label>
+                            <input type="number" step="0.01" min="0"
+                                name="Per_Minute_Rate" class="form-control"
+                                placeholder="Rate per minute" required>
+                        </div>
+
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="text-center mt-5">
+                        <button type="submit" class="btn btn-predict">
+                            Predict Trip Price →
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Prediction Result -->
+                {% if predicted_price %}
+                <div class="result-box text-center">
+                    <h6 class="text-muted">Estimated Trip Price</h6>
+                    <div class="result-price">
+                        ₹ {{ predicted_price }}
+                    </div>
+                    <p class="mb-0 text-muted">
+                        Your estimated trip fare based on the provided details.
+                    </p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <p class="text-center text-muted mt-4">
+            Trip Price Prediction | Powered by Machine Learning
+        </p>
+
+    </div>
+
+</body>
+</html>
